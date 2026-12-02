@@ -1,21 +1,11 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import {gap,selectStop} from "../web/model.mjs";
+const sample=[{id:"21"}, {id:"44"}, {id:"new"}];
+test("links select any known station and recover from an unfamiliar ID",()=>{
+  assert.equal(selectStop(sample,"new","21").id,"new");
+  assert.equal(selectStop(sample,"bogus","21").id,"21");
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("boat movement scales to the measured lift and clamps at either level",()=>{
+  assert.equal(gap(19.8,50),9.9); assert.equal(gap(17.7,120),17.7); assert.equal(gap(17.7,-1),0);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

@@ -1,16 +1,13 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Test a first visit, station selection, URL, boat motion and mobile layout."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import tempfile
-import sys
 import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -19,53 +16,43 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
+    snapshots = ROOT / "browser-checks"
+    snapshots.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as temp:
+        shutil.copytree(ROOT / "dist", Path(temp) / "lockprofile")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temp))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page(viewport={"width": 1120, "height": 880})
                 errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
+                page.on("pageerror", lambda err: errors.append(str(err)))
+                base = f"http://127.0.0.1:{server.server_port}/lockprofile/"
+                page.goto(base)
+                page.wait_for_selector("#station option", state="attached")
+                assert page.locator("#selected").inner_text() == "Peterborough Lift Lock"
+                page.locator("#rise").focus()
+                page.keyboard.press("End")
+                assert page.locator("#motion-value").inner_text() == "19.8 m"
+                page.screenshot(path=str(snapshots / "desktop.png"))
+                page.set_viewport_size({"width": 375, "height": 812})
+                page.locator("#station").select_option("44")
+                assert page.locator("#kind").inner_text() == "Marine railway"
+                assert page.locator("#rail").get_attribute("d")
+                assert page.locator("#motion-value").inner_text() == "17.7 m"
+                assert "station=44" in page.url
+                page.screenshot(path=str(snapshots / "mobile.png"))
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.get_by_role("button", name="Next station").click()
+                assert page.locator("#selected").inner_text() == "Port Severn"
+                assert page.locator("#next").is_disabled()
+                page.goto(base + "stations/kirkfield-lift-lock/")
+                page.get_by_role("link", name="Explore this station").click()
+                page.wait_for_function("document.querySelector('#station').value === '36'")
+                assert page.locator("#selected").inner_text() == "Kirkfield Lift Lock"
                 assert not errors, errors
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
 

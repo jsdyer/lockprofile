@@ -1,0 +1,13 @@
+{
+  "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+  "default_stop": "21",
+  "featured_stops": [
+    "21",
+    "36",
+    "44",
+    "11-12"
+  ],
+  "names": {
+    "42": "Couchiching"
+  }
+}

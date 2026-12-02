@@ -1,0 +1,916 @@
+{
+  "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+  "source_modified": "2026-06-02",
+  "retrieved_at": "2026-12-02",
+  "default_stop": "21",
+  "featured": [
+    "21",
+    "36",
+    "44",
+    "11-12"
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "number": "1",
+      "name": "Trenton",
+      "km": 2.9,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 5.4,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-01-trenton"
+    },
+    {
+      "id": "2",
+      "number": "2",
+      "name": "Sidney",
+      "km": 3.9,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 6.1,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-02-sydney"
+    },
+    {
+      "id": "3",
+      "number": "3",
+      "name": "Glen Miller",
+      "km": 6.2,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 8.2,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-03-glenmiller"
+    },
+    {
+      "id": "4",
+      "number": "4",
+      "name": "Batawa",
+      "km": 8.3,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 5.5,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-04-batawa"
+    },
+    {
+      "id": "5",
+      "number": "5",
+      "name": "Trent",
+      "km": 10.3,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 5.5,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-05-trent"
+    },
+    {
+      "id": "6",
+      "number": "6",
+      "name": "Frankford",
+      "km": 11.7,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 4.9,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-06-frankford"
+    },
+    {
+      "id": "7",
+      "number": "7",
+      "name": "Glen Ross",
+      "km": 22.2,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 3.0,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-07-glenross"
+    },
+    {
+      "id": "8",
+      "number": "8",
+      "name": "Percy Reach",
+      "km": 40.7,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 6.0,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-08-percyreach"
+    },
+    {
+      "id": "9",
+      "number": "9",
+      "name": "Meyers",
+      "km": 42.5,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 4.9,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-09-meyers"
+    },
+    {
+      "id": "10",
+      "number": "10",
+      "name": "Hagues Reach",
+      "km": 45.0,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 7.3,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-10-haguesreach"
+    },
+    {
+      "id": "11-12",
+      "number": "11/12",
+      "name": "Ranney Falls",
+      "km": 47.8,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 14.6,
+      "kind": "flight",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-11-12-ranneyfalls"
+    },
+    {
+      "id": "13",
+      "number": "13",
+      "name": "Campbellford",
+      "km": 51.8,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 7.0,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-13-campbellford"
+    },
+    {
+      "id": "14",
+      "number": "14",
+      "name": "Crowe Bay",
+      "km": 54.2,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 7.6,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-14-crowebay"
+    },
+    {
+      "id": "15",
+      "number": "15",
+      "name": "Healey Falls",
+      "km": 58.2,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 6.6,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-15-healeyfalls"
+    },
+    {
+      "id": "16-17",
+      "number": "16/17",
+      "name": "Healey Falls",
+      "km": 58.8,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 16.5,
+      "kind": "flight",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-16-17-healeyfalls"
+    },
+    {
+      "id": "18",
+      "number": "18",
+      "name": "Hastings",
+      "km": 82.3,
+      "length": 46.9,
+      "width": 9.7,
+      "lift": 2.7,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-18-hastings"
+    },
+    {
+      "id": "19",
+      "number": "19",
+      "name": "Scotts Mills",
+      "km": 142.8,
+      "length": 37.2,
+      "width": 9.7,
+      "lift": 2.4,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-19-scottmills"
+    },
+    {
+      "id": "20",
+      "number": "20",
+      "name": "Ashburnham",
+      "km": 144.5,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 3.7,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-20-ashburnham"
+    },
+    {
+      "id": "21",
+      "number": "21",
+      "name": "Peterborough Lift Lock",
+      "km": 145.0,
+      "length": 42.4,
+      "width": 9.7,
+      "lift": 19.8,
+      "kind": "lift",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-21-ascenseur-liftlock-peterborough"
+    },
+    {
+      "id": "22",
+      "number": "22",
+      "name": "Nassau Mills",
+      "km": 151.7,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 4.3,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-22-nassaumills"
+    },
+    {
+      "id": "23",
+      "number": "23",
+      "name": "Otonabee",
+      "km": 152.6,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 3.7,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-23-otonabee"
+    },
+    {
+      "id": "24",
+      "number": "24",
+      "name": "Douro",
+      "km": 155.1,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 3.7,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-24-douro"
+    },
+    {
+      "id": "25",
+      "number": "25",
+      "name": "Sawer Creek",
+      "km": 156.6,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 3.0,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-25-sawerscreek"
+    },
+    {
+      "id": "26",
+      "number": "26",
+      "name": "Lakefield",
+      "km": 158.9,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 4.8,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-26-lakefield"
+    },
+    {
+      "id": "27",
+      "number": "27",
+      "name": "Youngs Point",
+      "km": 168.1,
+      "length": 45.7,
+      "width": 9.7,
+      "lift": 2.2,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-27-youngspoint"
+    },
+    {
+      "id": "28",
+      "number": "28",
+      "name": "Burleigh Falls",
+      "km": 181.8,
+      "length": 37.8,
+      "width": 9.7,
+      "lift": 7.3,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-28-burleighfalls"
+    },
+    {
+      "id": "30",
+      "number": "30",
+      "name": "Lovesick",
+      "km": 184.7,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 1.1,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-30-lovesick"
+    },
+    {
+      "id": "31",
+      "number": "31",
+      "name": "Buckhorn",
+      "km": 194.2,
+      "length": 31.4,
+      "width": 9.7,
+      "lift": 3.5,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-31-buckhorn"
+    },
+    {
+      "id": "32",
+      "number": "32",
+      "name": "Bobcaygeon",
+      "km": 222.4,
+      "length": 47.2,
+      "width": 9.7,
+      "lift": 1.6,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-32-bobcaygeon"
+    },
+    {
+      "id": "33",
+      "number": "33",
+      "name": "Lindsay",
+      "km": 251.6,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 2.1,
+      "kind": "lock",
+      "branch": true,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-33-lindsay"
+    },
+    {
+      "id": "34",
+      "number": "34",
+      "name": "Fenelon Falls",
+      "km": 247.2,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 7.2,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-34-fenelonfalls"
+    },
+    {
+      "id": "35",
+      "number": "35",
+      "name": "Rosedale",
+      "km": 252.9,
+      "length": 45.7,
+      "width": 9.7,
+      "lift": 1.2,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-35-rosedale"
+    },
+    {
+      "id": "36",
+      "number": "36",
+      "name": "Kirkfield Lift Lock",
+      "km": 272.6,
+      "length": 42.4,
+      "width": 10.1,
+      "lift": 14.9,
+      "kind": "lift",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-36-kirkfield"
+    },
+    {
+      "id": "37",
+      "number": "37",
+      "name": "Bolsover",
+      "km": 284.9,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 6.6,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-37-bolsover"
+    },
+    {
+      "id": "38",
+      "number": "38",
+      "name": "Talbot",
+      "km": 286.5,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 4.3,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-38-talbot"
+    },
+    {
+      "id": "39",
+      "number": "39",
+      "name": "Portage",
+      "km": 289.1,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 4.0,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-39-portage"
+    },
+    {
+      "id": "40",
+      "number": "40",
+      "name": "Thorah",
+      "km": 289.8,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 4.3,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-40-thorah"
+    },
+    {
+      "id": "41",
+      "number": "41",
+      "name": "Gamebridge",
+      "km": 290.9,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 3.0,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-41-gamebridge"
+    },
+    {
+      "id": "42",
+      "number": "42",
+      "name": "Couchiching",
+      "km": 337.8,
+      "length": 47.2,
+      "width": 9.7,
+      "lift": 6.2,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-42-couchiching"
+    },
+    {
+      "id": "43",
+      "number": "43",
+      "name": "Swift Rapids",
+      "km": 361.2,
+      "length": 36.6,
+      "width": 9.7,
+      "lift": 14.3,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-43-swiftrapids"
+    },
+    {
+      "id": "44",
+      "number": "44",
+      "name": "Big Chute Marine Railway",
+      "km": 374.1,
+      "length": 30.5,
+      "width": 7.3,
+      "lift": 17.7,
+      "kind": "railway",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-44-BigChute"
+    },
+    {
+      "id": "45",
+      "number": "45",
+      "name": "Port Severn",
+      "km": 387.1,
+      "length": 25.6,
+      "width": 7.0,
+      "lift": 3.7,
+      "kind": "lock",
+      "branch": false,
+      "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-45-portsevern"
+    }
+  ],
+  "bridges": [
+    {
+      "name": "Veterans Skyway Bridge, Trenton",
+      "km": 0.0,
+      "clearance": 8.5,
+      "branch": false
+    },
+    {
+      "name": "J.D. MacDonald Bridge",
+      "km": 0.5,
+      "clearance": 7.8,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 0.6,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "C.P.R. Bridge",
+      "km": 1.4,
+      "clearance": 13.2,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Bridge",
+      "km": 2.8,
+      "clearance": 9.3,
+      "branch": false
+    },
+    {
+      "name": "Highway 401 Bridge",
+      "km": 3.6,
+      "clearance": 7.5,
+      "branch": false
+    },
+    {
+      "name": "Glen Miller Bridge",
+      "km": 6.0,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Frankford Bridge",
+      "km": 12.3,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Bridge #7, Glen Ross Swing Bridge",
+      "km": 22.3,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 22.5,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Ontario Hydro Bridge",
+      "km": 45.0,
+      "clearance": 8.8,
+      "branch": false
+    },
+    {
+      "name": "Bridge #11, Ranney Falls Swing Bridge",
+      "km": 47.9,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Campbellford Bridge",
+      "km": 50.1,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Bridge #15, Healey Falls Swing Bridge",
+      "km": 58.2,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Healey Falls Bridge",
+      "km": 59.8,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Trent River Bridge",
+      "km": 69.8,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Bridge #18, Hastings Swing Bridge",
+      "km": 82.3,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 83.6,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Bensfort Bridge",
+      "km": 123.2,
+      "clearance": 7.7,
+      "branch": false
+    },
+    {
+      "name": "Wallace Point Bridge",
+      "km": 129.3,
+      "clearance": 7.7,
+      "branch": false
+    },
+    {
+      "name": "Otonabee River Bridges",
+      "km": 140.6,
+      "clearance": 7.7,
+      "branch": false
+    },
+    {
+      "name": "Lansdowne St. Bridge, Peterborough",
+      "km": 143.0,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 143.1,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Bridge #24, Maria St. Swing Bridge",
+      "km": 144.2,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "C.P.R. Swing Bridge",
+      "km": 144.4,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Norwood Road Bridge",
+      "km": 145.8,
+      "clearance": 7.2,
+      "branch": false
+    },
+    {
+      "name": "Bridge #27, Warsaw Rd. Swing Bridge",
+      "km": 146.5,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Nassau Mills Bridge",
+      "km": 150.1,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 150.2,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Trent University Foot Bridge",
+      "km": 150.3,
+      "clearance": 8.5,
+      "branch": false
+    },
+    {
+      "name": "Lakefield Bridge",
+      "km": 159.3,
+      "clearance": 7.2,
+      "branch": false
+    },
+    {
+      "name": "Youngs Point Bridge",
+      "km": 168.0,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Burleigh Falls Bridge",
+      "km": 181.7,
+      "clearance": 9.4,
+      "branch": false
+    },
+    {
+      "name": "Lock #28 Foot Bridge",
+      "km": 181.8,
+      "clearance": 7.3,
+      "branch": false
+    },
+    {
+      "name": "Buckhorn Bridge",
+      "km": 194.1,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Gannon Narrows Bridge",
+      "km": 209.5,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Chemong Lake Causeway Bridge",
+      "km": 213.5,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Bobcaygeon Bridge",
+      "km": 221.6,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Bridge #35, Bobcaygeon Swing Bridge",
+      "km": 222.4,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Wellington St. Bridge",
+      "km": 251.4,
+      "clearance": 4.5,
+      "branch": true
+    },
+    {
+      "name": "Lindsay St. N. Bridge",
+      "km": 251.6,
+      "clearance": 3.8,
+      "branch": true
+    },
+    {
+      "name": "Rainbow Foot Bridge",
+      "km": 252.4,
+      "clearance": 3.7,
+      "branch": true
+    },
+    {
+      "name": "C.N.R. Bridge",
+      "km": 253.0,
+      "clearance": 9.6,
+      "branch": true
+    },
+    {
+      "name": "Scugog River Bridge (Lindsay St. S.)",
+      "km": 254.1,
+      "clearance": 4.3,
+      "branch": true
+    },
+    {
+      "name": "Scugog Bridge (Hwy. 7)",
+      "km": 256.0,
+      "clearance": 3.7,
+      "branch": true
+    },
+    {
+      "name": "Fenelon Falls Bridge",
+      "km": 247.2,
+      "clearance": 7.8,
+      "branch": false
+    },
+    {
+      "name": "Lock #34 Foot Bridge",
+      "km": 247.2,
+      "clearance": 7.3,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 247.8,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Rosedale Bridge",
+      "km": 254.2,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Victory Road Bridge",
+      "km": 265.9,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Mitchell Lake Bridge",
+      "km": 268.5,
+      "clearance": 7.4,
+      "branch": false
+    },
+    {
+      "name": "Canal Lake High Arch Bridge",
+      "km": 278.4,
+      "clearance": 8.6,
+      "branch": false
+    },
+    {
+      "name": "Bridge #43, Bolsover Swing Bridge",
+      "km": 282.0,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Durham Road 50 Bridge",
+      "km": 286.8,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "Gamebridge Bridge",
+      "km": 290.9,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Bridge",
+      "km": 292.4,
+      "clearance": 6.9,
+      "branch": false
+    },
+    {
+      "name": "Bridge #50, Lakeshore Road Swing Bridge",
+      "km": 293.1,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Atherley Narrows Bridge",
+      "km": 318.0,
+      "clearance": 7.0,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 318.1,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Muskoka Road Bridge",
+      "km": 335.2,
+      "clearance": 6.7,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Swing Bridge",
+      "km": 336.6,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Couchiching Lock Bridge",
+      "km": 337.8,
+      "clearance": 9.4,
+      "branch": false
+    },
+    {
+      "name": "Bridge #57, Hamlet Swing Bridge",
+      "km": 342.4,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "C.N.R. Bridge",
+      "km": 357.9,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "C.P.R. Bridge",
+      "km": 367.0,
+      "clearance": null,
+      "branch": false
+    },
+    {
+      "name": "Bridge #60, Port Severn Swing Bridge",
+      "km": 387.1,
+      "clearance": null,
+      "branch": false
+    }
+  ]
+}

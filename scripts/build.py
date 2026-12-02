@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from search_metadata import add_search_metadata
+from stations import enrich, guides
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -89,7 +90,7 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, category="EducationalApplication")
 
 
 def build(root=ROOT):
@@ -105,6 +106,9 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        data = json.loads((web / "data/route.json").read_text())
+        page = enrich(page, data)
+        urls = guides(stage, tool, data)
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"
@@ -124,6 +128,11 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        urls.extend("https://coolcode.ca" + tool["url"] + entry["slug"] + "/" for entry in common)
+        body = "".join("<url><loc>" + escape(url) + "</loc></url>" for url in urls)
+        (stage / "sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>")
+        status = {"retrieved_at": data["retrieved_at"], "source_modified": data["source_modified"], "stations": len(data["stops"]), "bridges": len(data["bridges"])}
+        (stage / "data/status.json").write_text(json.dumps(status) + "\n")
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)
