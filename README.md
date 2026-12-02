@@ -8,7 +8,7 @@ At Peterborough, move the boat through a 19.8 m lift and compare it with Kirkfie
 
 ## Data and interpretation
 
-The metric columns come from the [Parks Canada navigation data chart](https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data). The JSON gives the date displayed on that source and the date of capture. Vertical scale is consistent across stations. The schematic represents an individual lift, with no implied travel direction or absolute water elevation. Flight locks use the combined figure in the source row. The chart counts Lindsay on the Port Perry branch. Bridge clearances refer to normal navigation-season levels. For current navigation conditions use Parks Canada.
+The metric columns come from the [Parks Canada navigation data chart](https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data). The downloadable JSON and its Dataset metadata identify the original chart. The JSON gives the date displayed on that source and the date of capture. Vertical scale is consistent across stations. The schematic represents an individual lift, with no implied travel direction or absolute water elevation. Flight locks use the combined figure in the source row. The chart counts Lindsay on the Port Perry branch. Bridge clearances refer to normal navigation-season levels. For current navigation conditions use Parks Canada.
 
 All selections stay in the browser. Changing station updates its shareable URL. The shared CoolCode counter handles aggregate visits. The original station sources open only when followed.
 
