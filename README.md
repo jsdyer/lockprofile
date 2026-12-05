@@ -24,4 +24,8 @@ python3 scripts/build.py
 python3 tests/browser_smoke.py
 ```
 
-Review the source change and commit the JSON with the tool. A normal push builds the committed snapshot offline. There is no scheduled collector for this reference table. The Pages workflow tests before publishing `dist/` from main. The browser smoke test uses Playwright and Chromium (`tests/browser-requirements.txt`).
+Review the source change and commit the JSON with the tool. A normal push builds the committed snapshot offline. On the ninth day of each month at 13:19 UTC, the Pages workflow retrieves the navigation chart. To run the same check sooner, open **Actions → Browser tool · Check and publish → Run workflow** on `main` and enable **Retrieve and validate the Parks Canada chart**. The job saves and publishes the capture after tests pass, including the Playwright browser check. If collection fails or the chart loses previously saved station IDs or bridge rows, review the source and the failure log before replacing the saved edition.
+
+`data/status.json` reports the latest successful chart retrieval date in UTC and the date Parks Canada lists as last modified. The source date can stay the same across many successful checks. This collector checks the dimensions chart. For closures, operating hours or current levels, use the Parks Canada information linked from the explorer.
+
+The separate [schedule guard](.github/workflows/schedule-guard.yml) checks the explicitly listed collector for GitHub inactivity suspension. CoolCode’s independent watchdog checks the public receipt and the monthly run.

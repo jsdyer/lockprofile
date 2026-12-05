@@ -121,7 +121,7 @@ def build(root=ROOT):
             "url": canonical + "#sources", "name": "Trent–Severn Waterway lock station and bridge measurements",
             "description": "Station lifts, usable lengths, minimum widths, bridge clearances and distances from Trenton compiled from the Parks Canada navigation chart.",
             "creator": {"@type": "Organization", "name": "CoolCode", "url": "https://coolcode.ca/"},
-            "isBasedOn": data["source"], "dateModified": data["retrieved_at"],
+            "isBasedOn": data["source"], "dateModified": data["source_modified"],
             "spatialCoverage": "Trent–Severn Waterway, Ontario, Canada",
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
                              "contentUrl": canonical + "data/route.json"},

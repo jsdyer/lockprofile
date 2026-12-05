@@ -26,6 +26,7 @@ def enrich(page, data):
                 "Port Perry branch" if b["branch"] else "Main waterway"] for b in data["bridges"])
     links = ' '.join(f'<a href="stations/{slug(s)}/">{e(s["name"])}</a>' for s in stops if s["id"] in data["featured"])
     return (page.replace("<!-- source-date -->", e(data["source_modified"]))
+            .replace("<!-- retrieved-date -->", e(data["retrieved_at"]))
             .replace("<!-- featured-links -->", '<div class="links">' + links + '</div>')
             .replace("<!-- lock-table -->", table(["Lock station", "km from Trenton", "Average lift (m)", "Length (m)", "Width (m)"], stations))
             .replace("<!-- bridge-table -->", table(["Bridge", "km from Trenton", "Clearance (m)", "Section"], bridges)))

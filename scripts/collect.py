@@ -9,6 +9,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_CHART_BYTES = 2_000_000
 
 
 class Chart(HTMLParser):
@@ -101,20 +102,37 @@ def extract(body, config, retrieved):
                 stops=stops, bridges=bridges)
 
 
+def validate_against_previous(result, previous):
+    if result["retrieved_at"] < previous["retrieved_at"]:
+        raise ValueError("Refusing an older retrieval date than the saved edition")
+    if result["source_modified"] < previous["source_modified"]:
+        raise ValueError("The source page date moved backwards. Review the chart before replacing the saved edition.")
+    missing = {s["id"] for s in previous["stops"]} - {s["id"] for s in result["stops"]}
+    if missing:
+        raise ValueError("Chart lost saved station IDs: " + ", ".join(sorted(missing)))
+    if len(result["bridges"]) < len(previous["bridges"]):
+        raise ValueError("Chart lost bridge rows. Review the chart before replacing the saved edition.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, help="Review a previously downloaded page")
-    parser.add_argument("--date", default=datetime.date.today().isoformat(), type=lambda s: datetime.date.fromisoformat(s).isoformat())
+    parser.add_argument("--date", default=datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+                        type=lambda s: datetime.date.fromisoformat(s).isoformat())
     args = parser.parse_args()
     config = json.loads((ROOT / "config.json").read_text())
     if args.file:
         body = args.file.read_bytes()
     else:
         with urlopen(Request(config["source"], headers={"User-Agent": "CoolCode Lock Profile"}), timeout=30) as response:
-            body = response.read()
+            body = response.read(MAX_CHART_BYTES + 1)
+        if len(body) > MAX_CHART_BYTES:
+            raise ValueError("Parks Canada chart exceeds the 2 MB download limit")
     result = extract(body.decode("utf-8-sig"), config, args.date)
     path = ROOT / "web/data/route.json"
+    if path.exists():
+        validate_against_previous(result, json.loads(path.read_text(encoding="utf-8")))
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
     print(f'{len(result["stops"])} station rows and {len(result["bridges"])} bridge rows')
