@@ -36,10 +36,10 @@ def guides(stage, tool, data):
     root_url = "https://coolcode.ca" + tool["url"]
     pages = [root_url]
     notes = {
-        "lift": "A lift lock carries the boat in a water-filled chamber. Move the slider to compare the lower and upper positions.",
+        "lift": "A lift lock carries the boat in a water-filled chamber. Press Play crossing and watch the floor rise with the water. A second tank moves the other way.",
         "railway": "Here a rail carriage carries a boat between waterways. The slope in the diagram is illustrative. The published transfer height and usable dimensions appear alongside it.",
-        "flight": "The source lists the flight as one station row. The diagram shows the combined change recorded for that row.",
-        "lock": "Move the boat between the illustrated water levels, then select another station to compare its lift.",
+        "flight": "The source lists the flight as one station row. Play the crossing to see the gates between the chambers. The drawing divides the published total equally for illustration.",
+        "lock": "Step through the passage and watch the gates. The chamber floor stays still as the water level changes.",
     }
     for stop in data["stops"]:
         if stop["id"] not in data["featured"]:

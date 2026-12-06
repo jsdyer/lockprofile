@@ -3,23 +3,47 @@
 <title>Trent–Severn Waterway lock lifts and route profile · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
 {{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to lock controls</a>
 <header><a href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="#route">Route chart</a><a href="#records">Station table</a></nav></header>
-<main><div class="intro"><h1>{{TITLE}}</h1><p>Follow Ontario’s Trent–Severn Waterway and lift a boat through each station’s published vertical distance.</p>{{COMMITMENTS}}</div>
-<section id="explorer" aria-labelledby="selected"><div class="selector"><label for="station">Choose a lock station</label><div><button id="prev" type="button" aria-label="Previous station">‹</button><select id="station"></select><button id="next" type="button" aria-label="Next station">›</button></div></div>
+<main><div class="intro"><h1>{{TITLE}}</h1><p>How does a boat climb a hill? Play a crossing on Ontario’s Trent–Severn Waterway, then compare a canal lock, a moving tank and a railway.</p>{{COMMITMENTS}}</div>
+<section id="explorer" aria-labelledby="selected">
+<nav class="presets" aria-label="Compare crossings">
+<a href="?station=1#explorer">Canal lock</a><a href="?station=21#explorer">Moving tank</a><a href="?station=11-12#explorer">Two chambers</a><a href="?station=44#explorer">Boat railway</a></nav><div class="selector"><label for="station">Choose a lock station</label><div><button id="prev" type="button" aria-label="Previous station">‹</button><select id="station"></select><button id="next" type="button" aria-label="Next station">›</button></div></div>
 <div class="instrument"><div class="scene">
 <div class="station-title"><span id="location">Lock 21 · 145 km from Trenton</span><h2 id="selected">Peterborough Lift Lock</h2><p id="kind">Hydraulic lift lock</p></div>
-<svg id="diagram" viewBox="0 0 680 245" role="img" aria-labelledby="draw-title draw-desc"><title id="draw-title">Lock lift cross-section</title><desc id="draw-desc">A boat moves between the lower and upper water levels. The vertical gap scales to the published average lift.</desc>
-<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#789ca2" stroke-opacity=".16"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#739a96" stroke-width="1"/></pattern></defs><rect width="680" height="245" fill="url(#grid)"/>
-<g stroke="#b6d6c9" fill="url(#hatch)" stroke-width="2"><path id="leftBank"/><path id="rightBank"/></g><g stroke="#62c8bf" fill="#155c66"><path id="lower"/><path id="upper"/><path id="middle"/></g>
-<path id="rail" stroke="#f8bd82" stroke-width="4" fill="none" stroke-dasharray="6 4"/>
-<g id="vessel"><path id="platform" d="M-68 3H68V9H-68Z" fill="#d5e5ca"/><path d="M-48 -14 H42 L31 -1 H-34 Z" fill="#fc9c67" stroke="#ffe5bd" stroke-width="2"/><path d="M-23 -15v-13H1l11 13z" fill="#fde0af"/><path d="M-18 -18v-6h13l6 6z" fill="#214550"/><path d="M-30 -27v-9" stroke="#fee2b0" stroke-width="2"/></g>
-<g stroke="#f8bd82" fill="none" stroke-width="1.5"><path id="measure"/></g><text id="metres" x="510" fill="#ffe2b9" font-family="system-ui,sans-serif" font-size="19"></text></svg>
-<div class="motion"><label for="rise" id="rise-label">Move the boat</label><input type="range" id="rise" min="0" max="100" value="50"><output for="rise" id="motion-value">Half lift</output></div></div>
-<aside><span id="lift-label">Average lift</span><strong id="height">19.8 <small>m</small></strong><dl><div><dt id="length-label">Usable length</dt><dd id="length">42.4 m</dd></div><div><dt>Minimum width</dt><dd id="width">9.7 m</dd></div></dl><a id="station-link" href="#sources">Parks Canada station</a></aside></div>
+<div class="transport">
+<button id="play" type="button">▶ Play crossing</button>
+<button id="reverse" type="button">Go downhill</button>
+<button id="reset" type="button">Restart</button>
+</div>
+<svg id="diagram" viewBox="0 0 680 304" role="img" aria-labelledby="draw-title draw-desc"><title id="draw-title">Lock cross-section</title><desc id="draw-desc">Play or step through a crossing.</desc>
+<defs>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#789ca2" stroke-opacity=".12"/></pattern>
+<pattern id="land" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#444837"/><path d="M0 10L10 0" stroke="#74795d"/></pattern>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#228a9f"/><stop offset="1" stop-color="#124861"/></linearGradient>
+</defs>
+<rect width="680" height="304" fill="url(#grid)"/>
+<g fill="#ccebe9" font-size="22" font-family="system-ui,sans-serif" font-weight="600">
+<text x="18" y="31">Lower side</text><text x="662" y="31" text-anchor="end">Upper side</text>
+<text id="direction" x="340" y="31" text-anchor="middle" fill="#ffc28b"></text></g>
+<g id="structure"></g>
+<path id="rail" stroke="#f7ce99" stroke-width="5" fill="none"/>
+<g id="vessel">
+<path d="M-40 -15H42L30 4H-28Z" fill="#e76730" stroke="#ffdfae" stroke-width="2"/>
+<path d="M-23 -16v-16H7l12 16z" fill="#fff1cb"/><path d="M-17 -20v-8h8v8zm12 0v-8h9l6 8z" fill="#143648"/>
+<path d="M-13 -32v-13" stroke="#fff1cb" stroke-width="2"/><path d="M-12 -45h16l-16 8z" fill="#ff9967"/>
+<path d="M-32 0H33" stroke="#ffc892" stroke-width="2"/>
+</g></svg>
+<div class="motion"><label for="rise" id="rise-label">Drag through the crossing</label><output for="rise" id="motion-value"></output><input type="range" id="rise" min="0" max="100" step="0.1" value="0"></div>
+<div class="stepper"><button id="back" type="button">← Back</button><span id="counter"></span><button id="advance" type="button">Next step →</button></div>
+<div class="explain" aria-live="polite" aria-atomic="true"><h3 id="phase"></h3><p id="explanation"></p></div>
+</div>
+<aside><span id="lift-label">Average lift</span><strong id="height">19.8 <small>m</small></strong><dl><div><dt id="length-label">Usable length</dt><dd id="length">42.4 m</dd></div><div><dt>Minimum width</dt><dd id="width">9.7 m</dd></div></dl><p id="mechanism"></p><a id="station-link" href="#sources">Parks Canada station</a></aside></div>
+<p class="legend"><b>Reading the drawing.</b> Blue is water. Orange uprights mark closed gates. Follow the boat from left to right or choose the return trip. The slider shows progress through an example crossing. The height difference uses the same scale at every station. Shapes and timing are simplified.</p>
+<noscript>The animation needs JavaScript. The station guides and measurement tables below work without it.</noscript>
 </section>
 <section id="route"><h2>Where it sits on the waterway</h2><p>Choose a mark to visit a station. Its position marks distance from Trenton. Its height shows the published lift.</p><div id="strip"></div><p class="route-ends"><span>Trenton · 0 km</span><span id="route-end">Port Severn · 387.1 km</span></p><p id="branch"></p><div id="shortcuts" class="links"></div></section>
 <section id="records"><h2>Station and bridge measurements</h2><details><summary>Browse lock stations</summary><!-- lock-table --></details><details><summary>Browse charted bridges and clearance</summary><p>Clearances use normal navigation-season water levels and can vary. A dash means Parks Canada lists no clearance in this chart.</p><!-- bridge-table --></details></section>
 <section id="sources"><h2>Read the source chart</h2><p data-coolcode-data-date>Parks Canada lists <time id="source-date"><!-- source-date --></time> as the chart page’s last modification date. CoolCode last retrieved and checked the chart on <time id="retrieved-date"><!-- retrieved-date --></time>.</p><p>The diagrams illustrate each listed vertical change independently. Water levels, bridge openings and navigation conditions can change. The download uses kilometres for distance from Trenton and metres for dimensions, lift and clearance. An empty clearance means the source does not supply that number.</p>
-<div class="links"><a href="https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data">Parks Canada chart</a><a href="data/route.json">Download the measurements (JSON)</a></div></section>
+<div class="links"><a href="https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/ecluser-lock-through">How the locks work at Parks Canada</a><a href="https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data">Parks Canada chart</a><a href="data/route.json">Download the measurements (JSON)</a></div></section>
 <section><h2>Explore a station</h2><!-- featured-links --><a href="stations/">All featured station guides</a><!-- common-use-links --></section></main>
 <footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
-<script type="module" src="{{ASSET_PREFIX}}app.mjs"></script></body></html>
+<script type="module" src="{{ASSET_PREFIX}}app.mjs?v=2"></script></body></html>

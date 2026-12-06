@@ -1,16 +1,16 @@
 # Lock Profile
 
-Explore Ontario’s [Trent–Severn lock stations](https://coolcode.ca/lockprofile/). Drag the boat or move the slider to see the vertical change at the selected station. The route chart positions stations by their published distance from Trenton. The table includes both main-waterway stations and the Port Perry side branch.
+Explore Ontario’s [Trent–Severn lock stations](https://coolcode.ca/lockprofile/). Play a crossing, step through it, or drag the progress slider. Go downhill to reverse the trip. The route chart positions stations by their published distance from Trenton. The table includes both main-waterway stations and the Port Perry side branch.
 
 <!-- coolcode:guide -->
-At Peterborough, move the boat through a 19.8 m lift and compare it with Kirkfield. Select Big Chute to see a rail carriage carry the boat between levels. Each station has a shareable selection and a link to its Parks Canada record.
+Press **Play crossing** or use **Next step** to watch a boat enter, change height and leave. Compare Trenton’s fixed chamber with Peterborough’s moving tank, the two chambers at Ranney Falls and the railway at Big Chute. Try the return trip with **Go downhill**. Each station has a shareable selection and a link to its Parks Canada record.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
 
-The metric columns come from the [Parks Canada navigation data chart](https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data). The downloadable JSON and its Dataset metadata identify the original chart. The JSON gives the date displayed on that source and the date of capture. Vertical scale is consistent across stations. The schematic represents an individual lift, with no implied travel direction or absolute water elevation. Flight locks use the combined figure in the source row. The chart counts Lindsay on the Port Perry branch. Bridge clearances refer to normal navigation-season levels. For current navigation conditions use Parks Canada.
+The metric columns come from the [Parks Canada navigation data chart](https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data). The downloadable JSON and its Dataset metadata identify the original chart. The JSON gives the date displayed on that source and the date of capture. Vertical scale is consistent across stations. The diagrams follow [Parks Canada’s explanation of the four mechanisms](https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/ecluser-lock-through). They show the lower side on the left regardless of compass direction. Gates appear as orange barriers when closed and disappear when open. Hydraulic views show one tank of a counterbalanced pair. Flight locks split the combined lift equally for illustration. The railway shows a schematic ridge. Only the difference between outside levels uses the published lift. Gate movement, water depths, slopes, distances within the diagram and playback times are illustrative. The chart counts Lindsay on the Port Perry branch. Bridge clearances refer to normal navigation-season levels. For current navigation conditions use Parks Canada.
 
-All selections stay in the browser. Changing station updates its shareable URL. The shared CoolCode counter handles aggregate visits. The original station sources open only when followed.
+All selections stay in the browser. Changing station or direction updates the URL. For example, [ride downhill at Big Chute](https://coolcode.ca/lockprofile/?station=44&direction=down#explorer). A new visit starts at the entrance. The shared CoolCode counter handles aggregate visits. The original station sources open only when followed.
 
 ## Expand or customize
 

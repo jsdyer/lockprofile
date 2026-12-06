@@ -1,7 +1,7 @@
 {
   "id": "lockprofile",
   "title": "Lock Profile",
-  "description": "Explore the Trent–Severn Waterway lock by lock. Move a boat through a scaled lift diagram and compare chamber dimensions and distances across Ontario.",
+  "description": "Play a boat crossing on Ontario’s Trent–Severn Waterway. Step through canal gates, ride a hydraulic lift or cross dry land at Big Chute. Compare station dimensions and bridge clearances.",
   "category": "places",
   "tags": [
     "Ontario",
@@ -11,7 +11,11 @@
     "locks",
     "hydraulic lift",
     "Big Chute",
-    "bridges"
+    "bridges",
+    "canal gates",
+    "boat railway",
+    "flight locks",
+    "Kirkfield"
   ],
   "icon": "map",
   "url": "/lockprofile/",
